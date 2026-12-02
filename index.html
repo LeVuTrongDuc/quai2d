@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hành Trình Bắt Thú</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>HÀNH TRÌNH BẮT THÚ</h1>
+        <p>Phiêu lưu • Khám phá • Thu phục</p>
+      </div>
+      <div class="top-stats">
+        <span id="ball-count">Bóng: 8</span>
+        <span id="gold-count">Xu: 30</span>
+      </div>
+    </header>
+
+    <section class="game-layout">
+      <div class="game-column">
+        <div class="canvas-wrap">
+          <canvas id="game" width="800" height="520" aria-label="Bản đồ game"></canvas>
+          <div class="overlay" id="battle-overlay" hidden>
+            <div class="battle-card">
+              <div class="battle-heading">
+                <span>GẶP SINH VẬT HOANG DÃ</span>
+                <span id="wild-level">Cấp 3</span>
+              </div>
+              <div class="duel-row">
+                <div class="duel-side">
+                  <div class="creature-emoji" id="wild-emoji">🐾</div>
+                  <h2 id="wild-name">Sinh vật hoang dã</h2>
+                  <small id="wild-level">Cấp 3</small>
+                  <div class="hp-track"><div id="wild-hp-bar" class="hp-fill"></div></div>
+                  <small id="wild-hp-text">HP 20/20</small>
+                </div>
+                <div class="vs-mark">VS</div>
+                <div class="duel-side">
+                  <div class="creature-emoji player-creature" id="player-emoji">🐱</div>
+                  <h2 id="player-pet-name">Quái của bạn</h2>
+                  <small id="player-pet-level">Cấp 1</small>
+                  <div class="hp-track"><div id="player-hp-bar" class="hp-fill"></div></div>
+                  <small id="player-pet-text">HP 30/30</small>
+                </div>
+              </div>
+              <p id="battle-message">Hai sinh vật chuẩn bị chiến đấu!</p>
+              <div class="battle-actions">
+                <button id="attack" class="primary">Tấn công</button>
+                <button id="throw-ball" class="secondary">Ném bóng bắt</button>
+                <button id="switch-pet" class="ghost">Đổi quái</button>
+                <button id="run-away" class="ghost">Bỏ chạy</button>
+              </div>
+            </div>
+          </div>
+          <div class="toast" id="toast" hidden></div>
+        </div>
+        <div class="controls-row">
+          <div class="keys-help">Di chuyển: <b>W A S D</b> hoặc <b>↑ ← ↓ →</b> · Tương tác: <b>E</b></div>
+          <button id="save-btn" class="small-button">Lưu game</button>
+          <button id="reset-btn" class="small-button danger">Chơi mới</button>
+        </div>
+        <div class="mobile-pad" aria-label="Điều khiển cảm ứng">
+          <span></span><button data-move="up">▲</button><span></span>
+          <button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <h3>NHÂN VẬT</h3>
+          <div class="trainer">
+            <div class="trainer-avatar">🧢</div>
+            <div><b>Nhà thám hiểm</b><small id="player-level">Cấp 1 · 0 XP</small></div>
+          </div>
+          <div class="progress-track"><div id="xp-bar"></div></div>
+          <p class="muted" id="location-label">Đồng Cỏ Bình Yên</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title"><h3>ĐỘI SINH VẬT</h3><span id="team-count">0/6</span></div>
+          <div id="team-list" class="team-list"><p class="empty">Chưa có sinh vật. Hãy khám phá bụi cỏ!</p></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title"><h3>TÚI ĐỒ</h3><span>Vật phẩm</span></div>
+          <div class="inventory">
+            <div><span>🔴 Bóng bắt</span><b id="bag-balls">8</b></div>
+            <div><span>🧪 Thuốc hồi phục</span><b id="bag-potions">3</b></div>
+            <div><span>🪙 Xu</span><b id="bag-gold">30</b></div>
+          </div>
+          <button id="buy-ball" class="shop-button">Mua 3 bóng · 15 xu</button>
+          <button id="use-potion" class="shop-button">Dùng thuốc hồi phục</button>
+        </section>
+
+        <section class="panel log-panel">
+          <h3>NHẬT KÝ</h3>
+          <div id="log">Chào mừng! Hãy đi vào bụi cỏ để tìm sinh vật đầu tiên.</div>
+        </section>
+      </aside>
+    </section>
+    <footer>Phiên bản thử nghiệm 1.0 · Tiến trình được lưu trên trình duyệt này</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

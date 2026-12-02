@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+:root {
+  --bg: #101820; --panel: #1b2934; --panel2: #243743; --line: #354b57;
+  --text: #edf5ef; --muted: #a8bbb1; --green: #8bd17c; --green-dark: #397c55;
+}
+body { margin: 0; min-height: 100vh; background: radial-gradient(circle at top, #263d3d, var(--bg) 65%); color: var(--text); font-family: Inter, system-ui, Segoe UI, sans-serif; padding: 22px; }
+.app { width: min(1180px, 100%); margin: auto; }
+.topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; }
+h1 { font-size: clamp(21px, 3vw, 30px); letter-spacing: 1.5px; margin:0; }
+.topbar p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+.top-stats { display:flex; gap:8px; flex-wrap:wrap; }
+.top-stats span { background:var(--panel2); border:1px solid var(--line); padding:9px 13px; border-radius:999px; font-weight:700; font-size:13px; }
+.game-layout { display:grid; grid-template-columns:minmax(0, 1fr) 300px; gap:16px; align-items:start; }
+.game-column { min-width:0; }
+.canvas-wrap { position:relative; overflow:hidden; border:3px solid #425a54; border-radius:13px; background:#8ecb79; box-shadow:0 16px 40px #0005; }
+canvas { display:block; width:100%; height:auto; image-rendering:pixelated; }
+.controls-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.keys-help { color:var(--muted); font-size:12px; flex:1; }
+button { border:0; border-radius:8px; cursor:pointer; font-weight:750; transition:filter .15s, transform .15s; }
+button:hover { filter:brightness(1.1); } button:active { transform:translateY(1px); }
+.small-button { padding:8px 11px; color:#10231a; background:#9ddc91; }
+.small-button.danger { background:#d77b75; color:#2a1111; }
+.sidebar { display:grid; gap:12px; }
+.panel { background:linear-gradient(145deg,var(--panel),#17232d); border:1px solid var(--line); border-radius:12px; padding:13px; }
+.panel h3 { font-size:12px; letter-spacing:1.2px; margin:0 0 11px; color:#c5d9ce; }
+.trainer { display:flex; align-items:center; gap:10px; }
+.trainer-avatar { width:42px; height:42px; border-radius:10px; display:grid; place-items:center; background:#314b50; font-size:25px; }
+.trainer small { display:block; color:var(--muted); margin-top:3px; }
+.progress-track,.hp-track { height:7px; border-radius:99px; overflow:hidden; background:#3a4b4b; margin-top:10px; }
+#xp-bar { height:100%; width:0; background:#e8c66e; }
+.muted { color:var(--muted); font-size:12px; margin:9px 0 0; }
+.panel-title { display:flex; justify-content:space-between; align-items:center; }
+.panel-title h3 { margin-bottom:9px; }
+.panel-title span { color:var(--muted); font-size:11px; }
+.team-list { display:grid; gap:7px; }
+.team-item { display:flex; align-items:center; gap:8px; padding:7px; background:#243640; border-radius:8px; font-size:13px; }
+.team-item .pet { font-size:23px; width:30px; text-align:center; }
+.team-item small { display:block; color:var(--muted); font-size:11px; }
+.empty { margin:0; color:var(--muted); font-size:12px; line-height:1.5; }
+.inventory { display:grid; gap:8px; font-size:12px; }
+.inventory div { display:flex; justify-content:space-between; color:#dce8e0; }
+.inventory b { color:#fff; }
+.shop-button { display:block; width:100%; padding:8px; margin-top:8px; color:#eaf6ed; background:#345c4b; font-size:12px; }
+.log-panel #log { min-height:62px; color:#d5e4d9; font-size:12px; line-height:1.55; }
+.overlay { position:absolute; inset:0; display:grid; place-items:center; background:#101b20c9; padding:16px; }
+.overlay[hidden], .toast[hidden] { display:none; }
+.battle-card { width:min(440px,100%); background:#f0f1df; color:#23332b; border:4px solid #536b55; border-radius:14px; padding:16px; box-shadow:0 15px 45px #0008; }
+.battle-heading { display:flex; justify-content:space-between; font-size:11px; font-weight:900; letter-spacing:1px; color:#536b55; }
+.battle-creature { display:flex; align-items:center; gap:15px; margin:16px 0 10px; }
+.creature-emoji { display:grid; place-items:center; width:92px; height:92px; border-radius:14px; background:#d5e6c6; font-size:57px; }
+.creature-info { flex:1; min-width:0; }
+.creature-info h2 { font-size:20px; margin:0 0 8px; }
+.hp-fill { height:100%; width:100%; background:#62b96e; transition:width .2s; }
+.creature-info small { display:block; margin-top:5px; color:#617065; }
+#battle-message { min-height:38px; font-size:13px; color:#47584b; }
+.battle-actions { display:flex; gap:7px; flex-wrap:wrap; }
+.battle-actions button { flex:1; min-width:100px; padding:10px 8px; font-size:12px; }
+.primary { background:#db5d4e; color:white; } .secondary { background:#6e9d68; color:white; } .ghost { background:#d5ddcf; color:#35483a; }
+.toast { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); background:#182a28; color:#fff; border:1px solid #7ab78a; border-radius:9px; padding:10px 15px; font-size:13px; white-space:normal; width:max-content; max-width:90%; text-align:center; }
+.mobile-pad { display:none; grid-template-columns:repeat(3,48px); gap:5px; justify-content:center; margin:14px auto; }
+.mobile-pad button { height:42px; background:#36574b; color:white; font-size:18px; }
+footer { color:#71877d; font-size:11px; text-align:center; margin:16px 0 0; }
+@media(max-width:850px) { body{padding:12px}.game-layout{grid-template-columns:1fr}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.log-panel{grid-column:1/-1} }
+@media(max-width:560px) { .topbar{align-items:flex-start; flex-direction:column}.sidebar{grid-template-columns:1fr}.log-panel{grid-column:auto}.mobile-pad{display:grid}.keys-help{width:100%; flex-basis:100%}.controls-row{justify-content:space-between} }
+
+/* Giao diện trận đấu 2 quái */
+.duel-row { display:grid; grid-template-columns:1fr 34px 1fr; gap:8px; align-items:center; margin:16px 0 10px; }
+.duel-side { min-width:0; text-align:center; padding:10px 7px; background:#e1e9d6; border-radius:10px; }
+.duel-side .creature-emoji { width:68px; height:68px; margin:0 auto 7px; font-size:43px; }
+.duel-side h2 { font-size:14px; margin:4px 0; }
+.duel-side small { font-size:10px; color:#617065; }
+.duel-side .hp-track { margin-top:7px; }
+.vs-mark { font-weight:1000; color:#cf5a4c; text-align:center; font-size:15px; }
+.player-creature { background:#cde4d7 !important; }
+.battle-actions { display:grid; grid-template-columns:1fr 1fr; }
+.battle-actions button { min-width:0; }
+@media(max-width:430px) {
+  .duel-row { grid-template-columns:1fr 24px 1fr; gap:4px; }
+  .duel-side { padding:7px 4px; }
+  .duel-side .creature-emoji { width:55px; height:55px; font-size:35px; }
+  .duel-side h2 { font-size:12px; }
+}
